@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hello Cloud</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 100px; background: #eef5ff; }
+    h1 { color: #232f3e; }
+    #count { font-size: 60px; color: #ff9900; }
+  </style>
+</head>
+<body>
+  <h1>Hello Cloud! ☁️</h1>
+  <p>You are visitor number</p>
+  <div id="count">...</div>
+
+  <script>
+    fetch("PASTE-YOUR-FUNCTION-URL-HERE")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("count").innerText = data.count;
+      })
+      .catch(error => {
+        document.getElementById("count").innerText = "error";
+        console.log(error);
+      });
+  </script>
+</body>
+</html>
